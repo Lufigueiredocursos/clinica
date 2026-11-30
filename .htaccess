@@ -1,0 +1,24 @@
+# Site estático Lu Figueiredo — clínica (gerido via GitHub)
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# URLs antigas que não existem mais são redirecionadas para a home (preserva histórico no Google)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ / [R=301,L]
+</IfModule>
+
+# Cache de imagens, fontes e assets
+<IfModule mod_expires.c>
+ExpiresActive on
+ExpiresByType image/jpeg A2592000
+ExpiresByType image/png A2592000
+ExpiresByType image/webp A2592000
+ExpiresByType image/svg+xml A2592000
+ExpiresByType text/css A2592000
+ExpiresByType application/javascript A2592000
+</IfModule>
